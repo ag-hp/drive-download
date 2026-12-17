@@ -88,20 +88,3 @@ $('copy').addEventListener('click', async () => {
     status('El navegador no ha permitido copiar.', true);
   }
 });
-
-// The switch is "on" when the page is light.
-const systemDark = matchMedia('(prefers-color-scheme: dark)');
-const isLight = () => {
-  const { theme } = document.documentElement.dataset;
-  return theme ? theme === 'light' : !systemDark.matches;
-};
-const syncSwitch = () => $('theme').setAttribute('aria-checked', isLight());
-syncSwitch();
-systemDark.addEventListener('change', syncSwitch);
-
-$('theme').addEventListener('click', () => {
-  const theme = isLight() ? 'dark' : 'light';
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem('theme', theme);
-  syncSwitch();
-});
