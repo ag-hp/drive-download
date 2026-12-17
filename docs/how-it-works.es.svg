@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="Cómo obtiene drive-download el PDF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#8ab4f8"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#fdd663"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#81c995"/></marker></defs>
+<rect width="900" height="700" rx="24" fill="#17181b"/>
+<path d="M150 124V580" stroke="#8ab4f8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M450 124V664" stroke="#fdd663" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M750 124V664" stroke="#81c995" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<rect x="32" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#8ab4f8" stroke-width="2"/><g transform="translate(68 74)" fill="none" stroke="#8ab4f8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-13-4h26"/></g><g text-anchor="start"><text x="96" y="70" font-size="19" font-weight="600" fill="#fff">Tu navegador</text><text x="96" y="93" font-size="15" fill="#bdc1c6">la web</text></g>
+<rect x="332" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#fdd663" stroke-width="2"/><g transform="translate(368 74)" fill="none" stroke="#fdd663" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-11" width="24" height="9" rx="3"/><rect x="-12" y="2" width="24" height="9" rx="3"/><path d="M-6-6.500h.01M-6 6.500h.01"/></g><g text-anchor="start"><text x="396" y="70" font-size="19" font-weight="600" fill="#fff">Servidor</text><text x="396" y="93" font-size="15" fill="#bdc1c6">Cloudflare Worker</text></g>
+<rect x="632" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#81c995" stroke-width="2"/><g transform="translate(668 74)" fill="none" stroke="#81c995" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-12h11l7 7v17h-18z"/><path d="M2-12v7h7M-4 2h8M-4 7h8"/></g><g text-anchor="start"><text x="696" y="70" font-size="19" font-weight="600" fill="#fff">Google Drive</text><text x="696" y="93" font-size="15" fill="#bdc1c6">visor de PDF</text></g>
+<path d="M170 196H442" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#a0)"/>
+<circle cx="150" cy="196" r="16" fill="#8ab4f8"/><text x="150" y="202" font-size="17" font-weight="700" fill="#17181b">1</text>
+<text x="300.0" y="179" font-size="17" font-weight="600" fill="#fff">Envía el identificador</text>
+<text x="300.0" y="224" font-size="15" fill="#bdc1c6">sacado del enlace</text>
+<path d="M470 278H742" stroke="#fdd663" stroke-width="2.5" marker-end="url(#a1)"/>
+<circle cx="450" cy="278" r="16" fill="#fdd663"/><text x="450" y="284" font-size="17" font-weight="700" fill="#17181b">2</text>
+<text x="600.0" y="261" font-size="17" font-weight="600" fill="#fff">Abre el visor</text>
+<text x="600.0" y="306" font-size="15" fill="#bdc1c6">como un visitante, sin cuenta</text>
+<path d="M730 360H158" stroke="#81c995" stroke-width="2.5" marker-end="url(#a2)"/>
+<circle cx="450" cy="360" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
+<circle cx="750" cy="360" r="16" fill="#81c995"/><text x="750" y="366" font-size="17" font-weight="700" fill="#17181b">3</text>
+<rect x="294.8" y="324" width="310.4" height="24" fill="#17181b"/>
+<text x="450.0" y="343" font-size="17" font-weight="600" fill="#fff">Número de páginas y ancho máximo</text>
+<path d="M170 442H742" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#a0)"/>
+<circle cx="450" cy="442" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
+<circle cx="150" cy="442" r="16" fill="#8ab4f8"/><text x="150" y="448" font-size="17" font-weight="700" fill="#17181b">4</text>
+<rect x="313.20000000000005" y="406" width="273.59999999999997" height="24" fill="#17181b"/>
+<text x="450.0" y="425" font-size="17" font-weight="600" fill="#fff">Pide cada página a ese ancho</text>
+<rect x="313.20000000000005" y="454" width="273.59999999999997" height="22" fill="#17181b"/>
+<text x="450.0" y="470" font-size="15" fill="#bdc1c6">hasta cuatro a la vez</text>
+<path d="M730 524H158" stroke="#81c995" stroke-width="2.5" marker-end="url(#a2)"/>
+<circle cx="450" cy="524" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
+<circle cx="750" cy="524" r="16" fill="#81c995"/><text x="750" y="530" font-size="17" font-weight="700" fill="#17181b">5</text>
+<rect x="345.4" y="488" width="209.2" height="24" fill="#17181b"/>
+<text x="450.0" y="507" font-size="17" font-weight="600" fill="#fff">Una imagen por página</text>
+<rect x="345.4" y="536" width="209.2" height="22" fill="#17181b"/>
+<text x="450.0" y="552" font-size="15" fill="#bdc1c6">pasan sin guardarse</text>
+<rect x="32" y="588" width="350" height="80" rx="20" fill="#8ab4f8"/><circle cx="68" cy="628" r="16" fill="#17181b"/><text x="68" y="634" font-size="17" font-weight="700" fill="#8ab4f8">6</text><g text-anchor="start" fill="#17181b"><text x="98" y="624" font-size="18" font-weight="700">Une las imágenes en un PDF</text><text x="98" y="647" font-size="15">y lo guarda en tu ordenador</text></g>
+</svg>

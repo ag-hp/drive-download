@@ -1,55 +1,50 @@
 # drive-download
 
-Descarga en tu ordenador un PDF de Google Drive compartido en solo lectura, con todas las páginas a la máxima resolución que ofrece el visor de Drive.
+**English** | [Español](README.es.md)
 
-**Web:** https://ag-hp.github.io/drive-download/
+Download a view-only Google Drive PDF to your computer, with every page at the highest resolution the Drive viewer offers.
 
-## Qué hace
+**Website (in Spanish):** https://ag-hp.github.io/drive-download/
 
-1. Pegas el enlace del PDF.
-2. Pulsas **Descargar**.
-3. El PDF se guarda en tu carpeta de descargas. No hay que instalar nada ni iniciar sesión.
+## What it does
 
-## Cómo obtiene el archivo
+1. Paste the link to the PDF.
+2. Press **Descargar** (Download).
+3. The PDF is saved to your downloads folder. There is nothing to install and no sign-in.
 
-Cuando abres un PDF en Drive, el visor no te enseña el archivo original: te envía una imagen de cada página. La web pide esas mismas imágenes y las une en un PDF nuevo.
+## How it gets the file
 
-```mermaid
-flowchart LR
-  A[Web en tu navegador] -->|enlace| B[Servidor]
-  B -->|pide las páginas| C[Visor de Google Drive]
-  C -->|imágenes| B
-  B -->|imágenes| A
-  A --> D[PDF en tu ordenador]
-```
+When you open a PDF in Drive, the viewer does not show you the original file: it sends you an image of each page. The website asks for those same images and joins them into a new PDF.
 
-1. **La web** (`app.js`) saca del enlace el identificador del archivo y se lo envía al servidor.
-2. **El servidor** (`server/worker.js`) abre el visor de Drive como un visitante cualquiera, sin cuenta, y averigua cuántas páginas hay y su ancho máximo.
-3. La web pide las páginas a ese ancho, hasta cuatro a la vez, y el servidor se las va pasando.
-4. **Tu navegador** (`pdf.js`) monta el PDF. Los datos de las imágenes PNG se copian tal cual, sin volver a comprimirlos, así que no se pierde calidad.
+![Diagram: your browser sends the file ID to the server, the server opens the Google Drive viewer, the pages come back as images and your browser joins them into a PDF](docs/how-it-works.en.svg)
 
-## Por qué funciona así
+1. **The website** (`app.js`) takes the file ID from the link and sends it to the server.
+2. **The server** (`server/worker.js`) opens the Drive viewer like any visitor, without an account, and finds out how many pages there are and their maximum width.
+3. The website asks for the pages at that width, up to four at a time, and the server passes them along.
+4. **Your browser** (`pdf.js`) builds the PDF. PNG image data is copied as it is, without compressing it again, so no quality is lost.
 
-- **Por qué hace falta un servidor:** por seguridad, los navegadores no dejan que una web lea datos de otra si esta no lo autoriza (CORS), y Drive no lo autoriza. El servidor es un Cloudflare Worker que hace de intermediario.
-- **Por qué imágenes y no el original:** en solo lectura, quien comparte el archivo puede desactivar su descarga. Las imágenes del visor son lo que Drive sí muestra a quien tiene el enlace.
-- **Por qué el PDF se monta en tu navegador:** así el servidor solo transmite las páginas y no necesita guardar nada.
+## Why it works this way
 
-## Límites
+- **Why it needs a server:** for security, browsers do not let a website read data from another site unless that site allows it (CORS), and Drive does not. The server is a Cloudflare Worker that acts as a go-between.
+- **Why images and not the original:** whoever shares a view-only file can turn off its download. The viewer's images are what Drive does show to anyone with the link.
+- **Why the PDF is built in your browser:** this way the server only passes the pages along and does not need to store anything.
 
-- El archivo debe estar compartido con «Cualquier persona con el enlace». No abre archivos privados ni se salta los permisos de acceso.
-- El texto del PDF no se puede seleccionar ni buscar, porque cada página es una imagen.
-- La calidad máxima es la que ofrece el visor de Drive, que depende del archivo.
-- Si Google cambia su visor, puede dejar de funcionar.
+## Limits
 
-## Privacidad
+- The file must be shared with "Anyone with the link". It does not open private files or get around access permissions.
+- The text in the PDF cannot be selected or searched, because each page is an image.
+- The maximum quality is whatever the Drive viewer offers, which depends on the file.
+- If Google changes its viewer, this may stop working.
 
-Las páginas pasan por el servidor, pero su código no las guarda ni registra los enlaces. El servidor solo se conecta a Google Drive y rechaza las peticiones que llegan desde otras webs.
+## Privacy
 
-## Usar tu propia copia
+The pages pass through the server, but its code does not store them or log the links. The server only connects to Google Drive and rejects requests coming from other websites.
 
-1. Haz un fork y activa GitHub Pages en la rama `main`.
-2. En `server/worker.js`, cambia `SITE` por la dirección de tu web, sin la ruta (por ejemplo, `https://usuario.github.io`).
-3. Publica el servidor en tu cuenta de Cloudflare:
+## Run your own copy
+
+1. Fork the repository and turn on GitHub Pages for the `main` branch.
+2. In `server/worker.js`, set `SITE` to your website's address without the path (for example, `https://user.github.io`).
+3. Deploy the server to your Cloudflare account:
 
    ```bash
    cd server
@@ -57,12 +52,12 @@ Las páginas pasan por el servidor, pero su código no las guarda ni registra lo
    npx wrangler deploy
    ```
 
-4. En `app.js`, cambia `SERVER` por la dirección que te dé el último comando.
+4. In `app.js`, set `SERVER` to the address printed by the last command.
 
-## Uso responsable
+## Responsible use
 
-Úsalo solo con documentos que tengas permiso para guardar, y respeta los derechos de autor y las condiciones de quien los comparte. Proyecto independiente, sin relación con Google. Google Drive es una marca de Google LLC.
+Only use it with documents you have permission to save, and respect copyright and the terms set by whoever shares them. This is an independent project, not affiliated with Google. Google Drive is a trademark of Google LLC.
 
-## Licencia
+## License
 
-[MIT](LICENSE): puedes usar, modificar y compartir este código, también con fines comerciales, si conservas el aviso de licencia. La licencia cubre el código, no los documentos que descargues.
+[MIT](LICENSE): you can use, modify and share this code, including commercially, as long as you keep the license notice. The license covers the code, not the documents you download.
