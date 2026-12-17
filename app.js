@@ -73,9 +73,19 @@ $('copy').addEventListener('click', async () => {
   }
 });
 
+// The switch is "on" when the page is light.
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const isLight = () => {
+  const { theme } = document.documentElement.dataset;
+  return theme ? theme === 'light' : !systemDark.matches;
+};
+const syncSwitch = () => $('theme').setAttribute('aria-checked', isLight());
+syncSwitch();
+systemDark.addEventListener('change', syncSwitch);
+
 $('theme').addEventListener('click', () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  localStorage.setItem('theme', root.dataset.theme);
+  const theme = isLight() ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+  syncSwitch();
 });

@@ -14,14 +14,17 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <button id="theme" class="quiet" type="button">Cambiar tema</button>
+  <button id="theme" type="button" role="switch" aria-checked="true" aria-label="Luz: modo claro" title="Encender o apagar la luz"><span class="rocker"></span></button>
 
   <main>
     <h1>Descarga de archivos de Google Drive</h1>
     <p class="lead">PDF en solo lectura, con todas las páginas a la máxima calidad.</p>
 
     <form id="form">
-      <input id="url" type="url" required autocomplete="off" spellcheck="false" aria-label="Enlace de Google Drive" placeholder="Pega el enlace de Google Drive">
+      <label class="bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1-1"/></svg>
+        <input id="url" type="url" required autocomplete="off" spellcheck="false" aria-label="Enlace de Google Drive" placeholder="Pega el enlace de Google Drive">
+      </label>
       <button class="primary" type="submit">Descargar</button>
     </form>
 
