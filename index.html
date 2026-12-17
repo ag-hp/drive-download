@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <main>
@@ -30,14 +30,24 @@
     <p id="status" role="status"></p>
 
     <div id="setup" hidden>
-      <p>Arrastra este botón a tu barra de marcadores. Solo hace falta una vez.</p>
-      <div class="actions">
-        <a id="bookmark" href="#">Guardar PDF</a>
-        <button id="ready" class="primary" type="button">Ya lo tengo, abrir PDF</button>
-        <button id="copy" class="quiet" type="button">Copiar su código</button>
-      </div>
+      <h2>Instala la extensión una sola vez</h2>
+      <p>Google Drive no deja que una web descargue por ti. Con la extensión, «Descargar» guarda el PDF directamente.</p>
+      <ol>
+        <li><a href="drive-download.zip" download>Descarga la extensión</a> y descomprímela.</li>
+        <li>Abre <b>chrome://extensions</b> y activa «Modo de desarrollador».</li>
+        <li>Pulsa «Cargar descomprimida» y elige la carpeta <b>drive-download</b>.</li>
+      </ol>
+      <button id="ready" class="primary" type="button">Ya está instalada</button>
+      <details>
+        <summary>¿No usas Chrome, Edge o Brave?</summary>
+        <p>Arrastra este botón a tu barra de marcadores. Después abre el PDF en Drive y pulsa allí el marcador.</p>
+        <div class="actions">
+          <a id="bookmark" href="#">Guardar PDF</a>
+          <button id="copy" class="quiet" type="button">Copiar su código</button>
+          <button id="open" class="quiet" type="button">Abrir PDF en Drive</button>
+        </div>
+      </details>
     </div>
-    <button id="again" class="quiet" type="button" hidden>No tengo el botón «Guardar PDF»</button>
   </main>
 
   <footer>Úsalo con documentos que tengas permiso para guardar. Proyecto independiente, sin relación con Google.</footer>

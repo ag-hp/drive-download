@@ -1,7 +1,9 @@
-// Runs inside the Google Drive viewer tab (bookmarklet).
+// Runs inside the Google Drive viewer tab, from the extension or the bookmark.
 // Saves the page images the viewer already shows you, at the maximum
 // width Drive offers, into one PDF. Nothing is sent to any other server.
 (async () => {
+  // The extension loads on every Drive file, but only acts when the website asks.
+  if (globalThis.driveDownloadAuto && location.hash !== '#descargar') return;
   const BOX = 'drive-download-box';
   if (document.getElementById(BOX)) return;
 
@@ -109,7 +111,7 @@
     if (location.hostname !== 'drive.google.com') throw new Error('Abre primero el PDF en Google Drive y pulsa aquí el marcador.');
     say('Buscando el documento…', 0);
     let seen;
-    for (let i = 0; i < 20 && !seen; i++) {
+    for (let i = 0; i < 60 && !seen; i++) {
       seen = performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /\/viewer\w*\/img\?/.test(n)).pop();
       if (!seen) await new Promise((ok) => setTimeout(ok, 500));
     }

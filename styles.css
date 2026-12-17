@@ -64,9 +64,14 @@ form .primary { height: 60px; }
 #status { width: fit-content; margin: 20px auto 0; padding: 8px 20px; border-radius: 20px; color: var(--green); font-weight: 500; }
 #status.error { color: var(--red); }
 #status:empty { display: none; }
-#again { margin-top: 12px; }
 #setup { max-width: 640px; margin: 24px auto 0; padding: 24px; border-radius: 32px; }
-#setup p { margin: 0 0 16px; }
+#setup h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; line-height: 1.25; }
+#setup p { margin: 0 0 16px; text-wrap: balance; }
+#setup ol { display: grid; gap: 10px; width: fit-content; margin: 0 auto 24px; padding-left: 22px; text-align: left; }
+#setup li a { color: inherit; font-weight: 600; }
+#setup details { margin-top: 20px; font-size: 14px; }
+#setup summary { cursor: pointer; }
+#setup details p { margin-top: 12px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 
 footer { font-size: 13px; color: var(--ink); text-wrap: balance; }

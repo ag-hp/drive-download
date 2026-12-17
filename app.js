@@ -4,7 +4,7 @@ const status = (message, error = false) => {
   $('status').classList.toggle('error', error);
 };
 
-const code = fetch('capture.js').then((r) => {
+const code = fetch('extension/capture.js').then((r) => {
   if (!r.ok) throw new Error(r.status);
   return r.text();
 });
@@ -24,54 +24,43 @@ const viewerUrl = (text) => {
   return view.href;
 };
 
-const showSetup = (show) => {
-  $('setup').hidden = !show;
-  $('again').hidden = show;
-};
-
-// The bookmark is only offered until the user says they have it.
-const start = () => {
+const openDrive = (hash = '') => {
   const target = viewerUrl($('url').value);
   if (!target) return status('Ese enlace no es de un archivo de Google Drive.', true);
-  if (!localStorage.getItem('ready')) {
-    status('');
-    return showSetup(true);
-  }
-  showSetup(false);
-  window.open(target, '_blank', 'noopener');
-  status('PDF abierto en otra pestaña. Cuando se vea, pulsa allí tu marcador «Guardar PDF».');
+  window.open(target + hash, '_blank', 'noopener');
+  return true;
 };
+
+// The extension marks the page, then saves the PDF in the Drive tab by itself.
+const installed = () => Boolean(document.documentElement.dataset.extension);
 
 $('form').addEventListener('submit', (event) => {
   event.preventDefault();
-  start();
-});
-
-$('clear').addEventListener('click', () => {
-  $('url').value = '';
-  status('');
-  $('url').focus();
-});
-
-$('paste').addEventListener('click', async () => {
-  $('url').focus();
-  try {
-    $('url').value = (await navigator.clipboard.readText()).trim();
-    status('');
-  } catch {
-    status('El navegador no deja leer el portapapeles. Pega el enlace con Ctrl+V.', true);
+  if (installed()) {
+    if (openDrive('#descargar') === true) status('Descargando. El PDF se guarda solo desde la pestaña de Drive que se ha abierto.');
+    return;
   }
-});
-
-$('ready').addEventListener('click', () => {
-  localStorage.setItem('ready', '1');
-  start();
-});
-
-$('again').addEventListener('click', () => {
-  localStorage.removeItem('ready');
+  if (!viewerUrl($('url').value)) return status('Ese enlace no es de un archivo de Google Drive.', true);
   status('');
-  showSetup(true);
+  $('setup').hidden = false;
+});
+
+// Extensions only reach pages loaded after installing them, so reload.
+$('ready').addEventListener('click', () => {
+  sessionStorage.setItem('url', $('url').value);
+  location.reload();
+});
+const pending = sessionStorage.getItem('url');
+if (pending !== null) {
+  sessionStorage.removeItem('url');
+  $('url').value = pending;
+  $('setup').hidden = installed();
+  if (installed()) status('Extensión lista. Pulsa «Descargar».');
+  else status('No encuentro la extensión. Revisa que esté activada en chrome://extensions.', true);
+}
+
+$('open').addEventListener('click', () => {
+  if (openDrive() === true) status('Cuando se vea el PDF, pulsa allí tu marcador «Guardar PDF».');
 });
 
 $('bookmark').addEventListener('click', (event) => {

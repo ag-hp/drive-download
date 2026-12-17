@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Descarga de archivos de Google Drive",
+  "description": "Guarda el PDF al pulsar Descargar en la web. Proyecto independiente, sin relación con Google.",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": ["https://ag-hp.github.io/drive-download/*"],
+      "js": ["site.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://drive.google.com/file/*"],
+      "js": ["auto.js", "capture.js"]
+    }
+  ]
+}
