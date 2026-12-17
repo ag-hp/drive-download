@@ -41,38 +41,21 @@ input::placeholder { color: var(--hint); opacity: 1; }
 .bar button { flex: none; padding: 9px; border: 0; border-radius: 50%; background: none; }
 .bar button:hover { background: #ffffff2e; }
 .bar:has(:placeholder-shown) #clear { display: none; }
-#paste svg { stroke-width: 2.4; stroke-linecap: butt; }
-#paste .b { stroke: #4285f4; }
-#paste .r { stroke: #ea4335; }
-#paste .y { stroke: #fbbc04; }
-#paste .g { stroke: #34a853; }
 
-.primary, #bookmark, .quiet { border: 0; border-radius: 99px; font-weight: 500; text-decoration: none; transition: background .3s, transform .2s; }
-.primary, #bookmark { padding: 13px 30px; }
-.primary { color: var(--ink); }
+.primary { padding: 13px 30px; border: 0; border-radius: 99px; color: var(--ink); font-weight: 500; transition: background .3s, transform .2s; }
 form .primary { height: 60px; }
-#bookmark { background: #fbbc04; color: #202124; cursor: grab; }
-.quiet { padding: 10px 20px; color: var(--ink); font-size: 14px; }
 
 /* Frosted glass, tinted by the colours behind it. */
-.bar, .primary, .quiet, #setup, #status { background: var(--glass); box-shadow: var(--rim), var(--shadow); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+.bar, .primary, #status { background: var(--glass); box-shadow: var(--rim), var(--shadow); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
 .primary { background: var(--glass-strong); }
 .bar:hover, .bar:focus-within { background: #ffffff3b; }
-.primary:hover, .quiet:hover { background: #ffffff57; }
-.primary:active, .quiet:active { transform: scale(.96); }
+.primary:hover:enabled { background: #ffffff57; }
+.primary:disabled { opacity: .6; cursor: default; }
+.primary:active { transform: scale(.96); }
 
 #status { width: fit-content; margin: 20px auto 0; padding: 8px 20px; border-radius: 20px; color: var(--green); font-weight: 500; }
 #status.error { color: var(--red); }
 #status:empty { display: none; }
-#setup { max-width: 640px; margin: 24px auto 0; padding: 24px; border-radius: 32px; }
-#setup h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; line-height: 1.25; }
-#setup p { margin: 0 0 16px; text-wrap: balance; }
-#setup ol { display: grid; gap: 10px; width: fit-content; margin: 0 auto 24px; padding-left: 22px; text-align: left; }
-#setup li a { color: inherit; font-weight: 600; }
-#setup details { margin-top: 20px; font-size: 14px; }
-#setup summary { cursor: pointer; }
-#setup details p { margin-top: 12px; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 
 footer { font-size: 13px; color: var(--ink); text-wrap: balance; }
 
