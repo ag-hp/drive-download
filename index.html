@@ -8,23 +8,28 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;</script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
-  <button id="theme" type="button" role="switch" aria-checked="true" aria-label="Luz: modo claro" title="Encender o apagar la luz"><span class="rocker"></span></button>
+  <button id="theme" type="button" role="switch" aria-checked="true" aria-label="Luz: modo claro" title="Encender o apagar la luz"><span class="rocker">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+  </span></button>
 
   <main>
     <h1>Descarga de archivos de Google Drive</h1>
     <p class="lead">PDF en solo lectura, con todas las páginas a la máxima calidad.</p>
 
     <form id="form">
-      <label class="bar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1-1"/></svg>
+      <div class="bar">
+        <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
         <input id="url" type="url" required autocomplete="off" spellcheck="false" aria-label="Enlace de Google Drive" placeholder="Pega el enlace de Google Drive">
-      </label>
+        <button id="clear" type="button" aria-label="Borrar enlace" title="Borrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="paste" type="button" aria-label="Pegar enlace" title="Pegar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M8 4.5H6.5a2 2 0 00-2 2V12"/><path class="g" d="M4.5 12v6.5a2 2 0 002 2H12"/><path class="y" d="M12 20.5h5.5a2 2 0 002-2V12"/><path class="r" d="M19.5 12V6.500a2 2 0 00-2-2H16"/><path class="b" d="M9.500 3h5v3h-5z"/></svg></button>
+      </div>
       <button class="primary" type="submit">Descargar</button>
     </form>
 

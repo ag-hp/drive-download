@@ -47,6 +47,22 @@ $('form').addEventListener('submit', (event) => {
   start();
 });
 
+$('clear').addEventListener('click', () => {
+  $('url').value = '';
+  status('');
+  $('url').focus();
+});
+
+$('paste').addEventListener('click', async () => {
+  $('url').focus();
+  try {
+    $('url').value = (await navigator.clipboard.readText()).trim();
+    status('');
+  } catch {
+    status('El navegador no deja leer el portapapeles. Pega el enlace con Ctrl+V.', true);
+  }
+});
+
 $('ready').addEventListener('click', () => {
   localStorage.setItem('ready', '1');
   start();
