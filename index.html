@@ -3,82 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DrivePDF: guardar PDF de Google Drive en solo lectura</title>
-  <meta name="description" content="Guarda en tu equipo un PDF de Google Drive en solo lectura, con todas las páginas a la máxima calidad.">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <title>Descarga de archivos de Google Drive</title>
+  <meta name="description" content="Guarda un PDF de Google Drive en solo lectura, con todas las páginas a la máxima calidad.">
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script>const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;</script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell">
-      <a class="brand" href="./" aria-label="DrivePDF, inicio"><img src="logo.svg" width="28" height="28" alt=""><span>Drive<b>PDF</b></span></a>
-      <nav aria-label="Principal"><a href="#uso">Cómo se usa</a><a href="#preguntas">Preguntas</a></nav>
-      <button class="icon-btn" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-    </div>
-  </header>
+  <button id="theme" class="quiet" type="button">Cambiar tema</button>
 
   <main>
-    <section class="stage">
-      <div class="shell">
-        <p class="eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Todo ocurre en tu navegador</p>
-        <h1>Descargar <span>archivos PDF</span> de Google Drive en solo lectura</h1>
-        <p class="lead">Todas las páginas, en orden y a la máxima calidad que ofrece Drive.</p>
+    <h1>Descarga de archivos de Google Drive</h1>
+    <p class="lead">PDF en solo lectura, con todas las páginas a la máxima calidad.</p>
 
-        <div class="panel">
-          <div class="panel-inner">
-            <div>
-              <span class="label">1. Solo la primera vez: arrastra este botón a tu barra de marcadores</span>
-              <div class="row">
-                <a class="btn drag" id="bookmark" href="#uso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Guardar PDF</a>
-                <button class="link-btn" id="copy" type="button">o copia su código</button>
-              </div>
-            </div>
-            <form id="form">
-              <label class="label" for="url">2. Enlace de Google Drive</label>
-              <div class="field">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1-1"/></svg>
-                <input id="url" type="url" required autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/file/d/…/view">
-                <button class="icon-btn" id="paste" type="button" aria-label="Pegar enlace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h4"/></svg></button>
-              </div>
-              <div class="row" style="margin-top:20px">
-                <button class="btn shine" type="submit">Abrir PDF <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                <p class="hint">3. En esa pestaña, pulsa el marcador.</p>
-              </div>
-            </form>
-            <p class="hint" id="status" role="status"></p>
-          </div>
-          <p class="foot-note">Úsalo con documentos propios o que tengas permiso para guardar.</p>
-        </div>
+    <form id="form">
+      <input id="url" type="url" required autocomplete="off" spellcheck="false" aria-label="Enlace de Google Drive" placeholder="Pega el enlace de Google Drive">
+      <button class="primary" type="submit">Descargar</button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <div id="setup" hidden>
+      <p>Arrastra este botón a tu barra de marcadores. Solo hace falta una vez.</p>
+      <div class="actions">
+        <a id="bookmark" href="#">Guardar PDF</a>
+        <button id="ready" class="primary" type="button">Ya lo tengo, abrir PDF</button>
+        <button id="copy" class="quiet" type="button">Copiar su código</button>
       </div>
-    </section>
-
-    <div class="shell">
-      <section class="block" id="uso">
-        <h2>Cómo se usa</h2>
-        <ol class="steps">
-          <li><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><h3><small>01</small>Guarda el marcador</h3><p>Arrástralo a la barra de marcadores (Ctrl+Mayús+B la muestra en Chrome).</p></li>
-          <li><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5"/></svg></i><h3><small>02</small>Abre el PDF</h3><p>Pega el enlace y espera a que se vea la primera página.</p></li>
-          <li><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></i><h3><small>03</small>Pulsa el marcador</h3><p>Verás el progreso por página y el PDF se descargará solo.</p></li>
-        </ol>
-      </section>
-
-      <section class="block" id="preguntas">
-        <h2>Preguntas frecuentes</h2>
-        <div class="card">
-          <details><summary>¿Por qué hace falta un marcador?</summary><p>El navegador impide que una web lea páginas de Google Drive. El marcador se ejecuta en la propia pestaña de Drive, así el documento no pasa por ningún servidor ajeno.</p></details>
-          <details><summary>¿Qué calidad tiene?</summary><p>La máxima que sirve el visor de Drive para ese documento. Las páginas se guardan sin recomprimir.</p></details>
-          <details><summary>¿Puedo copiar el texto?</summary><p>No. Es un PDF de imágenes: sirve para leer e imprimir. Para copiar texto necesitas un OCR.</p></details>
-          <details><summary>¿Funciona con archivos privados?</summary><p>Solo si tu cuenta de Google ya puede verlos.</p></details>
-          <details><summary>¿Y en el móvil?</summary><p>Está pensado para ordenador.</p></details>
-        </div>
-      </section>
     </div>
+    <button id="again" class="quiet" type="button" hidden>No tengo el botón «Guardar PDF»</button>
   </main>
-  <footer><div class="shell">DrivePDF. Proyecto independiente, sin relación con Google.</div></footer>
+
+  <footer>Úsalo con documentos que tengas permiso para guardar. Proyecto independiente, sin relación con Google.</footer>
 </body>
 </html>

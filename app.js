@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id);
-const status = (message) => { $('status').textContent = message; };
+const status = (message, error = false) => {
+  $('status').textContent = message;
+  $('status').classList.toggle('error', error);
+};
 
 const code = fetch('capture.js').then((r) => {
   if (!r.ok) throw new Error(r.status);
@@ -7,27 +10,7 @@ const code = fetch('capture.js').then((r) => {
 });
 code.then((source) => {
   $('bookmark').href = 'javascript:' + encodeURIComponent(source);
-}).catch(() => status('No se ha podido cargar el marcador. Recarga la página.'));
-
-$('bookmark').addEventListener('click', (event) => {
-  event.preventDefault();
-  status('No lo pulses aquí: arrástralo a tu barra de marcadores.');
-});
-
-$('copy').addEventListener('click', async () => {
-  try {
-    await code;
-    await navigator.clipboard.writeText($('bookmark').href);
-    status('Copiado. Crea un marcador nuevo y pégalo en el campo URL.');
-  } catch {
-    status('El navegador no ha permitido copiar.');
-  }
-});
-
-$('paste').addEventListener('click', async () => {
-  try { $('url').value = (await navigator.clipboard.readText()).trim(); } catch { /* denied */ }
-  $('url').focus();
-});
+}).catch(() => status('No se ha podido cargar la herramienta. Recarga la página.', true));
 
 const viewerUrl = (text) => {
   let url;
@@ -41,12 +24,53 @@ const viewerUrl = (text) => {
   return view.href;
 };
 
-$('form').addEventListener('submit', (event) => {
-  event.preventDefault();
+const showSetup = (show) => {
+  $('setup').hidden = !show;
+  $('again').hidden = show;
+};
+
+// The bookmark is only offered until the user says they have it.
+const start = () => {
   const target = viewerUrl($('url').value);
-  if (!target) return status('Ese enlace no es de un archivo de Google Drive.');
+  if (!target) return status('Ese enlace no es de un archivo de Google Drive.', true);
+  if (!localStorage.getItem('ready')) {
+    status('');
+    return showSetup(true);
+  }
+  showSetup(false);
   window.open(target, '_blank', 'noopener');
   status('PDF abierto en otra pestaña. Cuando se vea, pulsa allí tu marcador «Guardar PDF».');
+};
+
+$('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  start();
+});
+
+$('ready').addEventListener('click', () => {
+  localStorage.setItem('ready', '1');
+  start();
+});
+
+$('again').addEventListener('click', () => {
+  localStorage.removeItem('ready');
+  status('');
+  showSetup(true);
+});
+
+$('bookmark').addEventListener('click', (event) => {
+  event.preventDefault();
+  status('No lo pulses aquí: arrástralo a tu barra de marcadores.', true);
+});
+
+$('copy').addEventListener('click', async () => {
+  try {
+    await code;
+    await navigator.clipboard.writeText($('bookmark').href);
+    status('Copiado. Crea un marcador nuevo y pégalo en el campo URL.');
+  } catch {
+    status('El navegador no ha permitido copiar.', true);
+  }
 });
 
 $('theme').addEventListener('click', () => {

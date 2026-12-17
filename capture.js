@@ -2,17 +2,17 @@
 // Saves the page images the viewer already shows you, at the maximum
 // width Drive offers, into one PDF. Nothing is sent to any other server.
 (async () => {
-  const BOX = 'drivepdf-box';
+  const BOX = 'drive-download-box';
   if (document.getElementById(BOX)) return;
 
   const box = document.createElement('div');
   box.id = BOX;
-  box.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483647;width:300px;padding:18px 20px;border-radius:22px;background:#161b28;color:#f1f4fa;border:1px solid #2c3346;box-shadow:0 24px 48px -20px #000;font:600 14px/1.5 system-ui,sans-serif';
+  box.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483647;width:300px;padding:18px 20px;border-radius:8px;background:#202124;color:#e8eaed;border:1px solid #3c4043;box-shadow:0 24px 48px -20px #000;font:600 14px/1.5 system-ui,sans-serif';
   const text = document.createElement('div');
   const track = document.createElement('div');
-  track.style.cssText = 'height:8px;margin-top:12px;border-radius:99px;background:#2c3346;overflow:hidden';
+  track.style.cssText = 'height:8px;margin-top:12px;border-radius:99px;background:#3c4043;overflow:hidden';
   const bar = document.createElement('div');
-  bar.style.cssText = 'height:100%;width:0;border-radius:99px;background:#6f95ff;transition:width .2s';
+  bar.style.cssText = 'height:100%;width:0;border-radius:99px;background:#8ab4f8;transition:width .2s';
   track.append(bar);
   box.append(text, track);
   document.body.append(box);
