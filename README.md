@@ -16,7 +16,7 @@ Download a view-only Google Drive PDF to your computer, with every page at the h
 
 When you open a PDF in Drive, the viewer does not show you the original file: it sends you an image of each page. The website asks for those same images and joins them into a new PDF.
 
-![Diagram: your browser sends the file ID to the server, the server opens the Google Drive viewer, the pages come back as images and your browser joins them into a PDF](docs/how-it-works.en.svg)
+![Animated diagram: your browser sends the file ID to the server, the server opens the Google Drive viewer, the pages come back as images and your browser joins them into a PDF](docs/how-it-works.en.svg)
 
 1. **The website** (`app.js`) takes the file ID from the link and sends it to the server.
 2. **The server** (`server/worker.js`) opens the Drive viewer like any visitor, without an account, and finds out how many pages there are and their maximum width.

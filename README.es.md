@@ -16,7 +16,7 @@ Descarga en tu ordenador un PDF de Google Drive compartido en solo lectura, con 
 
 Cuando abres un PDF en Drive, el visor no te enseña el archivo original: te envía una imagen de cada página. La web pide esas mismas imágenes y las une en un PDF nuevo.
 
-![Esquema: tu navegador envía el identificador del archivo al servidor, el servidor abre el visor de Google Drive, las páginas vuelven como imágenes y tu navegador las une en un PDF](docs/how-it-works.es.svg)
+![Esquema animado: tu navegador envía el identificador del archivo al servidor, el servidor abre el visor de Google Drive, las páginas vuelven como imágenes y tu navegador las une en un PDF](docs/how-it-works.es.svg)
 
 1. **La web** (`app.js`) saca del enlace el identificador del archivo y se lo envía al servidor.
 2. **El servidor** (`server/worker.js`) abre el visor de Drive como un visitante cualquiera, sin cuenta, y averigua cuántas páginas hay y su ancho máximo.

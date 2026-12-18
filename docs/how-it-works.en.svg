@@ -1,38 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="How drive-download gets the PDF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">
-<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#8ab4f8"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#fdd663"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#81c995"/></marker></defs>
-<rect width="900" height="700" rx="24" fill="#17181b"/>
-<path d="M150 124V580" stroke="#8ab4f8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-<path d="M450 124V664" stroke="#fdd663" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-<path d="M750 124V664" stroke="#81c995" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-<rect x="32" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#8ab4f8" stroke-width="2"/><g transform="translate(68 74)" fill="none" stroke="#8ab4f8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-13-4h26"/></g><g text-anchor="start"><text x="96" y="70" font-size="19" font-weight="600" fill="#fff">Your browser</text><text x="96" y="93" font-size="15" fill="#bdc1c6">the website</text></g>
-<rect x="332" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#fdd663" stroke-width="2"/><g transform="translate(368 74)" fill="none" stroke="#fdd663" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-11" width="24" height="9" rx="3"/><rect x="-12" y="2" width="24" height="9" rx="3"/><path d="M-6-6.500h.01M-6 6.500h.01"/></g><g text-anchor="start"><text x="396" y="70" font-size="19" font-weight="600" fill="#fff">Server</text><text x="396" y="93" font-size="15" fill="#bdc1c6">Cloudflare Worker</text></g>
-<rect x="632" y="32" width="236" height="84" rx="20" fill="#25272b" stroke="#81c995" stroke-width="2"/><g transform="translate(668 74)" fill="none" stroke="#81c995" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-12h11l7 7v17h-18z"/><path d="M2-12v7h7M-4 2h8M-4 7h8"/></g><g text-anchor="start"><text x="696" y="70" font-size="19" font-weight="600" fill="#fff">Google Drive</text><text x="696" y="93" font-size="15" fill="#bdc1c6">PDF viewer</text></g>
-<path d="M170 196H442" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#a0)"/>
-<circle cx="150" cy="196" r="16" fill="#8ab4f8"/><text x="150" y="202" font-size="17" font-weight="700" fill="#17181b">1</text>
-<text x="300.0" y="179" font-size="17" font-weight="600" fill="#fff">Sends the file ID</text>
-<text x="300.0" y="224" font-size="15" fill="#bdc1c6">taken from the link</text>
-<path d="M470 278H742" stroke="#fdd663" stroke-width="2.5" marker-end="url(#a1)"/>
-<circle cx="450" cy="278" r="16" fill="#fdd663"/><text x="450" y="284" font-size="17" font-weight="700" fill="#17181b">2</text>
-<text x="600.0" y="261" font-size="17" font-weight="600" fill="#fff">Opens the viewer</text>
-<text x="600.0" y="306" font-size="15" fill="#bdc1c6">as any visitor, no account</text>
-<path d="M730 360H158" stroke="#81c995" stroke-width="2.5" marker-end="url(#a2)"/>
-<circle cx="450" cy="360" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
-<circle cx="750" cy="360" r="16" fill="#81c995"/><text x="750" y="366" font-size="17" font-weight="700" fill="#17181b">3</text>
-<rect x="290.20000000000005" y="324" width="319.59999999999997" height="24" fill="#17181b"/>
-<text x="450.0" y="343" font-size="17" font-weight="600" fill="#fff">Number of pages and maximum width</text>
-<path d="M170 442H742" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#a0)"/>
-<circle cx="450" cy="442" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
-<circle cx="150" cy="442" r="16" fill="#8ab4f8"/><text x="150" y="448" font-size="17" font-weight="700" fill="#17181b">4</text>
-<rect x="290.20000000000005" y="406" width="319.59999999999997" height="24" fill="#17181b"/>
-<text x="450.0" y="425" font-size="17" font-weight="600" fill="#fff">Asks for every page at that width</text>
-<rect x="290.20000000000005" y="454" width="319.59999999999997" height="22" fill="#17181b"/>
-<text x="450.0" y="470" font-size="15" fill="#bdc1c6">up to four at a time</text>
-<path d="M730 524H158" stroke="#81c995" stroke-width="2.5" marker-end="url(#a2)"/>
-<circle cx="450" cy="524" r="6" fill="#17181b" stroke="#fdd663" stroke-width="2.5"/>
-<circle cx="750" cy="524" r="16" fill="#81c995"/><text x="750" y="530" font-size="17" font-weight="700" fill="#17181b">5</text>
-<rect x="343.2" y="488" width="213.6" height="24" fill="#17181b"/>
-<text x="450.0" y="507" font-size="17" font-weight="600" fill="#fff">One image per page</text>
-<rect x="343.2" y="536" width="213.6" height="22" fill="#17181b"/>
-<text x="450.0" y="552" font-size="15" fill="#bdc1c6">passed along, never stored</text>
-<rect x="32" y="588" width="350" height="80" rx="20" fill="#8ab4f8"/><circle cx="68" cy="628" r="16" fill="#17181b"/><text x="68" y="634" font-size="17" font-weight="700" fill="#8ab4f8">6</text><g text-anchor="start" fill="#17181b"><text x="98" y="624" font-size="18" font-weight="700">Joins the images into a PDF</text><text x="98" y="647" font-size="15">and saves it on your computer</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="1 Send the link · 2 Open the viewer · 3 Pages and width · 4 Ask for pages · 5 Get images · 6 Save the PDF" text-anchor="middle">
+<style>
+svg { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.a { animation-duration: 18s; animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: linear; }
+.flow1 { animation-name: flow1; animation-duration: 1.2s; } .flow-1 { animation-name: flowb; animation-duration: 1.2s; }
+@keyframes flow1 { to { stroke-dashoffset: -11; } } @keyframes flowb { to { stroke-dashoffset: 11; } }
+.m0 { animation-name: m0; }
+@keyframes m0 { 0% {opacity:0;transform:translate(0,0)} 2% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 2.8% {opacity:1;transform:translate(11.4px,0);animation-timing-function:ease-in-out} 12.2% {opacity:1;transform:translate(368.6px,0)} 13% {opacity:0;transform:translate(380px,0)} 100% {opacity:0;transform:translate(380px,0)} }
+.m1 { animation-name: m1; }
+@keyframes m1 { 0% {opacity:0;transform:translate(0,0)} 15% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 15.8% {opacity:1;transform:translate(11.4px,0);animation-timing-function:ease-in-out} 26.2% {opacity:1;transform:translate(368.6px,0)} 27% {opacity:0;transform:translate(380px,0)} 100% {opacity:0;transform:translate(380px,0)} }
+.m2 { animation-name: m2; }
+@keyframes m2 { 0% {opacity:0;transform:translate(0,0)} 29% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 29.8% {opacity:1;transform:translate(-22.8px,0);animation-timing-function:ease-in-out} 42.2% {opacity:1;transform:translate(-737.2px,0)} 43% {opacity:0;transform:translate(-760px,0)} 100% {opacity:0;transform:translate(-760px,0)} }
+.m3 { animation-name: m3; }
+@keyframes m3 { 0% {opacity:0;transform:translate(0,0)} 45% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 45.8% {opacity:1;transform:translate(22.8px,0);animation-timing-function:ease-in-out} 54.2% {opacity:1;transform:translate(737.2px,0)} 55% {opacity:0;transform:translate(760px,0)} 100% {opacity:0;transform:translate(760px,0)} }
+.p0 { animation-name: p0; }
+@keyframes p0 { 0% {opacity:0;transform:translate(0,0)} 56.0% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 56.8% {opacity:1;transform:translate(-22.8px,0);animation-timing-function:ease-in-out} 67.2% {opacity:1;transform:translate(-737.2px,0)} 68.0% {opacity:0;transform:translate(-760px,0)} 100% {opacity:0;transform:translate(-760px,0)} }
+.p1 { animation-name: p1; }
+@keyframes p1 { 0% {opacity:0;transform:translate(0,0)} 60.5% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 61.3% {opacity:1;transform:translate(-22.8px,0);animation-timing-function:ease-in-out} 71.7% {opacity:1;transform:translate(-737.2px,0)} 72.5% {opacity:0;transform:translate(-760px,0)} 100% {opacity:0;transform:translate(-760px,0)} }
+.p2 { animation-name: p2; }
+@keyframes p2 { 0% {opacity:0;transform:translate(0,0)} 65.0% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 65.8% {opacity:1;transform:translate(-22.8px,0);animation-timing-function:ease-in-out} 76.2% {opacity:1;transform:translate(-737.2px,0)} 77.0% {opacity:0;transform:translate(-760px,0)} 100% {opacity:0;transform:translate(-760px,0)} }
+.p3 { animation-name: p3; }
+@keyframes p3 { 0% {opacity:0;transform:translate(0,0)} 69.5% {opacity:0;transform:translate(0,0);animation-timing-function:ease-in-out} 70.3% {opacity:1;transform:translate(-22.8px,0);animation-timing-function:ease-in-out} 80.7% {opacity:1;transform:translate(-737.2px,0)} 81.5% {opacity:0;transform:translate(-760px,0)} 100% {opacity:0;transform:translate(-760px,0)} }
+.h1 { animation-name: h1; }
+@keyframes h1 { 0% {opacity:0} 12% {opacity:0} 13% {opacity:.9} 17% {opacity:0} 100% {opacity:0} }
+.h2 { animation-name: h2; }
+@keyframes h2 { 0% {opacity:0} 26% {opacity:0} 27% {opacity:.9} 31% {opacity:0} 100% {opacity:0} }
+.h3 { animation-name: h3; }
+@keyframes h3 { 0% {opacity:0} 42% {opacity:0} 43% {opacity:.9} 47% {opacity:0} 100% {opacity:0} }
+.h4 { animation-name: h4; }
+@keyframes h4 { 0% {opacity:0} 54% {opacity:0} 55% {opacity:.9} 59% {opacity:0} 100% {opacity:0} }
+.h5 { animation-name: h5; }
+@keyframes h5 { 0% {opacity:0} 67.0% {opacity:0} 68.0% {opacity:.9} 72.0% {opacity:0} 100% {opacity:0} }
+.h6 { animation-name: h6; }
+@keyframes h6 { 0% {opacity:0} 71.5% {opacity:0} 72.5% {opacity:.9} 76.5% {opacity:0} 100% {opacity:0} }
+.h7 { animation-name: h7; }
+@keyframes h7 { 0% {opacity:0} 76.0% {opacity:0} 77.0% {opacity:.9} 81.0% {opacity:0} 100% {opacity:0} }
+.h8 { animation-name: h8; }
+@keyframes h8 { 0% {opacity:0} 80.5% {opacity:0} 81.5% {opacity:.9} 85.5% {opacity:0} 100% {opacity:0} }
+.s0 { animation-name: s0; }
+@keyframes s0 { 0% {opacity:0} 67.5% {opacity:0} 68.1% {opacity:1} 85.4% {opacity:1} 86% {opacity:0} 100% {opacity:0} }
+.s1 { animation-name: s1; }
+@keyframes s1 { 0% {opacity:0} 72.0% {opacity:0} 72.6% {opacity:1} 85.4% {opacity:1} 86% {opacity:0} 100% {opacity:0} }
+.s2 { animation-name: s2; }
+@keyframes s2 { 0% {opacity:0} 76.5% {opacity:0} 77.1% {opacity:1} 85.4% {opacity:1} 86% {opacity:0} 100% {opacity:0} }
+.s3 { animation-name: s3; }
+@keyframes s3 { 0% {opacity:0} 81.0% {opacity:0} 81.6% {opacity:1} 85.4% {opacity:1} 86% {opacity:0} 100% {opacity:0} }
+.pdf { animation-name: pdf; }
+@keyframes pdf { 0% {opacity:0;transform:translate(0,-14px)} 86% {opacity:0;transform:translate(0,-14px);animation-timing-function:cubic-bezier(.3,1.6,.5,1)} 89% {opacity:1;transform:translate(0,0)} 97% {opacity:1;transform:translate(0,0)} 99% {opacity:0;transform:translate(0,0)} 100% {opacity:0} }
+.c0 { animation-name: c0; }
+@keyframes c0 { 0% {opacity:0} 0% {opacity:0} 0.8% {opacity:1} 13.7% {opacity:1} 14.5% {opacity:0} 100% {opacity:0} }
+.d0 { animation-name: d0; }
+@keyframes d0 { 0% {opacity:0} 0.5% {opacity:0} 1.5% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.c1 { animation-name: c1; }
+@keyframes c1 { 0% {opacity:0} 14.5% {opacity:0} 15.3% {opacity:1} 27.7% {opacity:1} 28.5% {opacity:0} 100% {opacity:0} }
+.d1 { animation-name: d1; }
+@keyframes d1 { 0% {opacity:0} 15.0% {opacity:0} 16.0% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.c2 { animation-name: c2; }
+@keyframes c2 { 0% {opacity:0} 28.5% {opacity:0} 29.3% {opacity:1} 43.7% {opacity:1} 44.5% {opacity:0} 100% {opacity:0} }
+.d2 { animation-name: d2; }
+@keyframes d2 { 0% {opacity:0} 29.0% {opacity:0} 30.0% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.c3 { animation-name: c3; }
+@keyframes c3 { 0% {opacity:0} 44.5% {opacity:0} 45.3% {opacity:1} 55.2% {opacity:1} 56% {opacity:0} 100% {opacity:0} }
+.d3 { animation-name: d3; }
+@keyframes d3 { 0% {opacity:0} 45.0% {opacity:0} 46.0% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.c4 { animation-name: c4; }
+@keyframes c4 { 0% {opacity:0} 56% {opacity:0} 56.8% {opacity:1} 85.2% {opacity:1} 86% {opacity:0} 100% {opacity:0} }
+.d4 { animation-name: d4; }
+@keyframes d4 { 0% {opacity:0} 56.5% {opacity:0} 57.5% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.c5 { animation-name: c5; }
+@keyframes c5 { 0% {opacity:0} 86% {opacity:0} 86.8% {opacity:1} 98.7% {opacity:1} 99.5% {opacity:0} 100% {opacity:0} }
+.d5 { animation-name: d5; }
+@keyframes d5 { 0% {opacity:0} 86.5% {opacity:0} 87.5% {opacity:1} 99% {opacity:1} 100% {opacity:0} }
+.still { display: none; }
+@media (prefers-reduced-motion: reduce) { .a { animation: none !important; opacity: 0; } .s0, .s1, .s2, .s3, .pdf { opacity: 1; } .s0, .s1, .s2, .s3 { display: none; } .flow1, .flow-1 { opacity: 1; } .still { display: inline; } [class^="a d"], [class*=" d"] { display: none; } }
+</style>
+<rect width="1000" height="540" rx="24" fill="#17181b"/>
+<path d="M120 172H880" stroke="#8ab4f8" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" class="a flow1"/>
+<text x="310.0" y="150" font-size="13" fill="#8ab4f8" fill-opacity=".75" letter-spacing=".02em">requests →</text>
+<path d="M120 248H880" stroke="#81c995" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" class="a flow-1"/>
+<text x="310.0" y="282" font-size="13" fill="#81c995" fill-opacity=".75" letter-spacing=".02em">images ←</text>
+<g class="a m0"><rect x="77.0" y="156" width="86" height="32" rx="16" fill="#8ab4f8"/><text x="120" y="177.5" font-size="14" font-weight="700" fill="#17181b">File ID</text></g>
+<g class="a m1"><rect x="425.0" y="156" width="150" height="32" rx="16" fill="#fdd663"/><text x="500" y="177.5" font-size="14" font-weight="700" fill="#17181b">Open the viewer</text></g>
+<g class="a m2"><rect x="797.0" y="232" width="166" height="32" rx="16" fill="#81c995"/><text x="880" y="253.5" font-size="14" font-weight="700" fill="#17181b">8 pages · 3200 px</text></g>
+<g class="a m3"><rect x="57.0" y="156" width="126" height="32" rx="16" fill="#8ab4f8"/><text x="120" y="177.5" font-size="14" font-weight="700" fill="#17181b">Pages 1 to 8</text></g>
+<g class="a p0"><g transform="translate(880 248) scale(1)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a p1"><g transform="translate(880 248) scale(1)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a p2"><g transform="translate(880 248) scale(1)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a p3"><g transform="translate(880 248) scale(1)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<rect x="32" y="116" width="176" height="188" rx="22" fill="#25272b" stroke="#8ab4f8" stroke-width="2"/>
+<circle cx="120" cy="172" r="30" fill="#8ab4f8" fill-opacity=".14"/><g transform="translate(120 172)" fill="none" stroke="#8ab4f8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-14" width="36" height="28" rx="5"/><path d="M-18-6h36M-12-10h.01M-7-10h.01"/></g>
+<text x="120" y="236" font-size="19" font-weight="700" fill="#fff">Your browser</text><text x="120" y="260" font-size="14" fill="#bdc1c6">the website</text>
+<rect x="412" y="116" width="176" height="188" rx="22" fill="#25272b" stroke="#fdd663" stroke-width="2"/>
+<circle cx="500" cy="172" r="30" fill="#fdd663" fill-opacity=".14"/><g transform="translate(500 172)" fill="none" stroke="#fdd663" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-15" width="32" height="12" rx="4"/><rect x="-16" y="3" width="32" height="12" rx="4"/><path d="M-9-9h.01M-9 9h.01"/></g>
+<text x="500" y="236" font-size="19" font-weight="700" fill="#fff">Server</text><text x="500" y="260" font-size="14" fill="#bdc1c6">Cloudflare Worker</text>
+<text x="500" y="289" font-size="13" fill="#9aa0a6">Stores nothing</text>
+<rect x="792" y="116" width="176" height="188" rx="22" fill="#25272b" stroke="#81c995" stroke-width="2"/>
+<circle cx="880" cy="172" r="30" fill="#81c995" fill-opacity=".14"/><g transform="translate(880 172)" fill="none" stroke="#81c995" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-12-17h15l10 10v24h-25z"/><path d="M3-17v10h10M-6 1h12M-6 8h12"/></g>
+<text x="880" y="236" font-size="19" font-weight="700" fill="#fff">Google Drive</text><text x="880" y="260" font-size="14" fill="#bdc1c6">PDF viewer</text>
+<g transform="translate(823 284)" fill="none" stroke="#f28b82" stroke-width="1.8" stroke-linecap="round"><rect x="-5" y="-3" width="10" height="8" rx="1.5"/><path d="M-3-3v-2a3 3 0 016 0v2"/></g><text x="886" y="289" font-size="13" fill="#f28b82">View-only PDF</text>
+<g class=""><g transform="translate(835 372) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class=""><g transform="translate(865 372) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class=""><g transform="translate(895 372) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class=""><g transform="translate(925 372) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<circle cx="938" cy="350" r="12" fill="#f28b82"/><g transform="translate(938 351)" fill="none" stroke="#17181b" stroke-width="2" stroke-linecap="round"><rect x="-5" y="-3" width="10" height="8" rx="1.5"/><path d="M-3-3v-2a3 3 0 016 0v2"/></g>
+<rect class="a h1" x="412" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h2" x="792" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h3" x="32" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h4" x="792" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h5" x="32" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h6" x="32" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h7" x="32" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<rect class="a h8" x="32" y="116" width="176" height="188" rx="22" fill="none" stroke="#fff" stroke-width="3"/>
+<g class="a s0"><g transform="translate(96 372) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a s1"><g transform="translate(112 366) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a s2"><g transform="translate(128 360) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a s3"><g transform="translate(144 354) scale(0.95)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff"/><path d="M-7-8h14M-7-2h14M-7 4h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="a pdf"><rect x="92" y="338" width="56" height="70" rx="7" fill="#ffffff"/><rect x="92" y="388" width="56" height="20" rx="0" fill="#f28b82"/><rect x="92" y="400" width="56" height="8" rx="4" fill="#f28b82"/>
+<text x="120" y="403" font-size="12" font-weight="800" fill="#fff">PDF</text><path d="M108 356h24M108 364h24M108 372h16" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="148" cy="340" r="13" fill="#81c995"/><path d="M142 340l4 4 8-8" fill="none" stroke="#17181b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="430" font-size="14" font-weight="600" fill="#81c995">Saved to your computer</text></g>
+<rect x="32" y="456" width="936" height="56" rx="28" fill="#25272b"/>
+<g class="a c0"><circle cx="70" cy="484" r="16" fill="#8ab4f8"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">1</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">Your browser sends the file ID taken from the link</text></g>
+<circle cx="840" cy="484" r="5" fill="#5f6368"/><circle class="a d0" cx="840" cy="484" r="5" fill="#8ab4f8"/>
+<g class="a c1"><circle cx="70" cy="484" r="16" fill="#fdd663"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">2</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">The server opens the Drive viewer like any visitor</text></g>
+<circle cx="860" cy="484" r="5" fill="#5f6368"/><circle class="a d1" cx="860" cy="484" r="5" fill="#fdd663"/>
+<g class="a c2"><circle cx="70" cy="484" r="16" fill="#81c995"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">3</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">Drive replies with the number of pages and the maximum width</text></g>
+<circle cx="880" cy="484" r="5" fill="#5f6368"/><circle class="a d2" cx="880" cy="484" r="5" fill="#81c995"/>
+<g class="a c3"><circle cx="70" cy="484" r="16" fill="#8ab4f8"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">4</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">Your browser asks for every page at that width</text></g>
+<circle cx="900" cy="484" r="5" fill="#5f6368"/><circle class="a d3" cx="900" cy="484" r="5" fill="#8ab4f8"/>
+<g class="a c4"><circle cx="70" cy="484" r="16" fill="#81c995"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">5</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">Each page comes back as an image, through the server</text></g>
+<circle cx="920" cy="484" r="5" fill="#5f6368"/><circle class="a d4" cx="920" cy="484" r="5" fill="#81c995"/>
+<g class="a c5"><circle cx="70" cy="484" r="16" fill="#8ab4f8"/><text x="70" y="490" font-size="16" font-weight="800" fill="#17181b">6</text><text x="98" y="489.5" font-size="17" font-weight="600" fill="#fff" text-anchor="start">Your browser joins the images into a PDF and saves it</text></g>
+<circle cx="940" cy="484" r="5" fill="#5f6368"/><circle class="a d5" cx="940" cy="484" r="5" fill="#8ab4f8"/>
+<text class="still" x="500.0" y="490" font-size="14" fill="#e8eaed">1 Send the link · 2 Open the viewer · 3 Pages and width · 4 Ask for pages · 5 Get images · 6 Save the PDF</text>
 </svg>
